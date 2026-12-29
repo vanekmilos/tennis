@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Vanessa tenis | verze 1.70 | 29.12.2026 | © 2026 Miloš Vaněk
+  Vanessa tenis | verze 1.71 | 29.12.2026 | © 2026 Miloš Vaněk
   Číslo verze se mění jen v konstantě APP níže (a v tomto komentáři).
 -->
 <html lang="cs">
@@ -313,8 +313,9 @@ details .txt{padding-bottom:14px;display:grid;gap:8px;font-size:15px}
 <script>
 'use strict';
 /* ===== Verze: jediné místo, kde se mění ===== */
-const APP = {name:'Vanessa tenis', ver:'1.70', date:'29.12.2026', copy:'©\u00a02026\u00a0Miloš\u00a0Vaněk'};
-const HISTORY = [['1.70','29.12.2026',"Když je na webu nová verze, aplikace nahoře ukáže proužek. Klepnutím se aktualizuje, data zůstanou."],
+const APP = {name:'Vanessa tenis', ver:'1.71', date:'29.12.2026', copy:'©\u00a02026\u00a0Miloš\u00a0Vaněk'};
+const HISTORY = [['1.71','29.12.2026',"Záloha uložená na jednom zařízení platí pro všechna připojená. Nadpisy Odehrané a Nadcházející ukazují počet turnajů."],
+  ['1.70','29.12.2026',"Když je na webu nová verze, aplikace nahoře ukáže proužek. Klepnutím se aktualizuje, data zůstanou."],
   ['1.69.2','29.12.2026',"Synchronizace: čas poslední synchronizace se ukazuje podle zařízení, ne podle časové zóny aplikace."],
   ['1.69.1','29.12.2026',"Synchronizace: změny z jiného zařízení se ukážou i v otevřeném detailu turnaje nebo tréninku. Čekají jen na dokončení rozepsaného formuláře. Kontrolují se každých 20 sekund."],
   ['1.69','29.12.2026',"Synchronizace mezi zařízeními: v Nastavení připojíš telefon nebo počítač kódem či QR kódem a všichni uvidí stejná data. Data se před odesláním šifrují."],
@@ -1684,7 +1685,7 @@ const HELP = [
   ['Zpráva pro trenéra',['Klepni na + a na Zpráva pro trenéra. Najdeš ji i na kartě Týden: klepni na Poslat vpravo vedle data a nahoře přepni na Pro trenéra. Vyber období zápasů, jestli poslat i plán na příštích 7 dní, a případně připiš vzkaz. Zátěž týdne je na začátku vypnutá. Hodnocení tréninků se nabídne, když v tom období nějaké je, a na začátku je také vypnuté.','Poznámky Co se povedlo a Co příště zlepšit jsou vždy vypnuté. Odešle se jen ta, kterou zaškrtneš, a příště bude zase vypnutá. Jména soupeřek a spoluhráček jsou na začátku také vypnutá, v textu poznámky ale zůstane všechno, co jsi do ní napsala.','Dole vidíš přesný text. Aplikace jen otevře WhatsApp nebo jinou aplikaci, odešleš ho sama. Cíle do zápasu se nabídnou, když je u zápasů v tom období odpověď. Poznámky k soupeřkám, náklady, ostatní cíle a čísla USTA a ITF se ve zprávě nenabízejí.']],
   ['Obnova smazaných dat',['Smazaná aktivita, turnaj nebo zápas zůstane 30 dní v koši v Nastavení a jde obnovit. Hned po smazání se na chvíli ukáže i tlačítko Obnovit. U ostatních změn se jmenuje Vrátit změnu.','Body obnovy vrátí celá data, třeba po přepsání výsledku. Aplikace je ukládá sama před první změnou dne, před načtením zálohy a před smazáním dat.','Koš i body obnovy jsou jen v tomto zařízení. Při ztrátě telefonu nebo vymazání prohlížeče pomůže jen záloha uložená jinde.']],
   ['Synchronizace',['Synchronizace drží stejná data na více zařízeních. Najdeš ji v Nastavení. Změny se odešlou pár sekund po uložení, cizí změny se načtou po otevření aplikace a pak asi každých 20 sekund. Rozepsaný formulář nikdo nepřepíše, změny počkají, až ho zavřeš. Bez internetu zapisuješ dál a odešlou se později.','Další telefon připojíš QR kódem: na připojeném zařízení klepni na Připojit další zařízení, na druhém kód naskenuj, otevři odkaz a klepni na Připojit. Když jsou data na obou místech, aplikace se zeptá, jestli je sloučit, nebo převzít jen sdílená. Předtím uloží bod obnovy.','Kdo má kód nebo odkaz, vidí a může měnit všechna sdílená data. Ve sdíleném úložišti jsou jen zašifrovaná. Kód si ulož na bezpečné místo, bez něj je nikdo nepřečte.','Když dva lidé upraví stejný záznam, zachovají se obě změny. Jen u stejného údaje platí novější. Smazané turnaje, tréninky a zápasy najdou všichni v koši. Jazyk, formát času, časová zóna a zobrazení zůstávají na každém zařízení vlastní.']],
-  ['Záloha a nový telefon',['Záloha je v Nastavení v části Data a záloha. Části Nastavení rozbalíš nebo sbalíš najednou tlačítkem nahoře. Když žádná není nebo je starší než 30 dní, připomene se na úvodní obrazovce, připomínku jde o týden odložit.','Uložit zálohu vytvoří soubor. Na iPhonu zvol Uložit do Souborů. Na jiném zařízení ho otevři přes Načíst zálohu.','Načtení zálohy nahradí všechna data v zařízení, jazyk aplikace zůstane. Odstranění aplikace z plochy může data smazat, předtím si udělej zálohu.','Výjimkou je doplňkový soubor s údaji WTN. Otevírá se také přes Načíst zálohu, ale jen přidá údaje a ostatní nechá beze změny. Aplikace to před potvrzením napíše.']],
+  ['Záloha a nový telefon',['Záloha je v Nastavení v části Data a záloha. Části Nastavení rozbalíš nebo sbalíš najednou tlačítkem nahoře. Když žádná není nebo je starší než 30 dní, připomene se na úvodní obrazovce, připomínku jde o týden odložit. Se zapnutou synchronizací stačí ukládat zálohu na jednom zařízení, její datum platí pro všechna připojená.','Uložit zálohu vytvoří soubor. Na iPhonu zvol Uložit do Souborů. Na jiném zařízení ho otevři přes Načíst zálohu.','Načtení zálohy nahradí všechna data v zařízení, jazyk aplikace zůstane. Odstranění aplikace z plochy může data smazat, předtím si udělej zálohu.','Výjimkou je doplňkový soubor s údaji WTN. Otevírá se také přes Načíst zálohu, ale jen přidá údaje a ostatní nechá beze změny. Aplikace to před potvrzením napíše.']],
   ['Nápověda',['Odkaz ? Nápověda dole na každé kartě otevře téma k té kartě, všechna témata jsou i v Nastavení. Hledat jde podle slova v nadpisu i v textu.','Tlačítko ? nahoře na kartě otevře téma k té kartě. V okně tě posune na nápovědu k tomu oknu, rozepsané údaje zůstanou.','Tečkovaně podtržené pojmy, například WTN, mají krátké vysvětlení. Na počítači se ukáže po najetí myší, v telefonu po klepnutí. Zavře se klepnutím jinam.']]
 ];
 const HELP_EN = [
@@ -1719,10 +1720,11 @@ const HELP_EN = [
   ['Message for the coach',['Tap + and then Message for the coach. It is also on the Week tab: tap Send to the right of the dates and switch to For the coach at the top. Choose the match period, whether to include the plan for the next 7 days, and add a note to the coach if you like. Weekly load starts off. Practice ratings are offered if there are any in that period, and they also start off.','The notes on what went well and what to improve are always off. Only the ones you tick are sent, and next time they are off again. Names of opponents and partners also start off, but the text of a note is sent exactly as you wrote it.','The exact text is shown below. The app only opens WhatsApp or another app, and you send it yourself. Match goals are offered if matches in that period have an answer. Notes about opponents, costs, other goals, and USTA and ITF numbers are not offered in this message.']],
   ['Recovering deleted data',['A deleted activity, tournament, or match stays in the trash in Settings for 30 days and can be restored. Right after deleting, a Restore button also appears for a moment. For other changes it is called Undo change.','Restore points bring back all data, for example after a result was overwritten. The app saves them before the first change of the day, before loading a backup, and before deleting data.','The trash and restore points are only on this device. If the phone is lost or the browser data is cleared, only a backup saved elsewhere will help.']],
   ['Sync',['Sync keeps the same data on several devices. You can find it in Settings. Changes are sent a few seconds after saving. Changes from others load when you open the app and then about every 20 seconds. Nobody can overwrite a form you are filling in, changes wait until you close it. Without internet you can keep adding things, and they are sent later.','Connect another phone with a QR code: on the connected device, tap Connect another device, scan the code with the other one, open the link, and tap Connect. If there is data in both places, the app asks whether to merge it or use only the shared data. It saves a restore point first.','Anyone with the code or link can see and change all shared data. In the shared storage it is only kept encrypted. Keep the code somewhere safe, because nobody can read the data without it.','When two people edit the same entry, both changes are kept. Only when it is the same detail does the newer one win. Everyone finds deleted tournaments, practices, and matches in the trash. Language, time format, time zone, and view stay separate on each device.']],
-  ['Backup and a new phone',['The backup is in Settings under Data and backup. The button at the top of Settings expands or collapses all parts at once. If there is none, or it is older than 30 days, the home screen reminds you. You can postpone the reminder by a week.','Save backup creates a file. On an iPhone, choose Save to Files. On another device, open it with Load backup.','Loading a backup replaces all data on the device, but the app language stays. Removing the app from the Home Screen may delete the data, so save a backup first.','The exception is an add-on file with WTN data. You also open it with Load backup, but it only adds data and leaves the rest unchanged. The app says so before you confirm.']],
+  ['Backup and a new phone',['The backup is in Settings under Data and backup. The button at the top of Settings expands or collapses all parts at once. If there is none, or it is older than 30 days, the home screen reminds you. You can postpone the reminder by a week. With sync on, it is enough to save the backup on one device, and its date counts for all connected devices.','Save backup creates a file. On an iPhone, choose Save to Files. On another device, open it with Load backup.','Loading a backup replaces all data on the device, but the app language stays. Removing the app from the Home Screen may delete the data, so save a backup first.','The exception is an add-on file with WTN data. You also open it with Load backup, but it only adds data and leaves the rest unchanged. The app says so before you confirm.']],
   ['Help',['The ? Help link at the bottom of each tab opens the topic for that tab. All topics are also in Settings. You can search by a word in the title or the text.','The ? button at the top of a tab opens the topic for that tab. In a window it takes you to the help for that window, and what you have entered stays.','Terms with a dotted underline, such as WTN, have a short explanation. On a computer it appears on hover, on a phone with a tap. Tap elsewhere to close it.']]
 ];
 const HISTORY_EN = {
+  '1.71':"A backup saved on one device counts for all connected devices. The Played and Upcoming headings show the number of tournaments.",
   '1.70':"When a new version is available, the app shows a bar at the top. Tap it to update, your data stays.",
   '1.69.2':"Sync: the last sync time follows the device, not the time zone set in the app.",
   '1.69.1':"Sync: changes from another device also appear in an open tournament or practice. They wait only while a form is being filled in. The app checks for them every 20 seconds.",
@@ -2080,8 +2082,8 @@ function tourList(w){
     return `<button class="box tcard" style="--c:${typeOf(a.type).color}" data-a="open" data-id="${a.id}"><b style="font-family:var(--rounded);font-size:17px;margin-right:8px">${esc(title(S,a))}</b>${a.date<=t&&a.endDate>=t?`<span class="res w">${T('právě probíhá')}</span>`:''}${regTag(a)}
       <span class="muted small" style="display:block">${[datesShort(a), dv(X.cat), dv(X.level), ctry(a)!=='US'&&(ctry(a)==='CZ'?T('Česko'):T('jinde'))].filter(Boolean).map(esc).join(' · ')}</span>${pos?`<span style="display:block">${T('Umístění:')} ${esc(pos)}</span>`:''}${recs(a.matches).map(r => `<span style="display:block">${esc(r[0].toUpperCase()+r.slice(1))}</span>`).join('')}${a.endDate>=t&&X.reg!=='odh'&&packOf(a).length?`<span class="small" style="display:block">${T('Co s sebou: {0} z {1}',packOf(a).length-packLeft(a).length,packOf(a).length)}</span>`:''}${openHint()}</button>`; };
   const part = (h,l) => l.length ? `<h2 style="margin-top:6px">${h}</h2>${l.map(card).join('')}` : '';
-  if(w==='next') return part(T('Nadcházející'),next);
-  return part(T('Odehrané'),past) || (next.length ? '' : `<p class="muted">${tSearch.trim()||Object.values(tFil).some(Boolean)||S.settings.land!=='ALL'?T('Žádný turnaj neodpovídá výběru.'):`${T('V roce')} ${tYear} ${T('není zapsaný žádný turnaj.')}`}</p>`);
+  if(w==='next') return part(`${T('Nadcházející')} (${next.length})`,next);
+  return part(`${T('Odehrané')} (${past.length})`,past) || (next.length ? '' : `<p class="muted">${tSearch.trim()||Object.values(tFil).some(Boolean)||S.settings.land!=='ALL'?T('Žádný turnaj neodpovídá výběru.'):`${T('V roce')} ${tYear} ${T('není zapsaný žádný turnaj.')}`}</p>`);
 }
 function exList(){
   const q = search.trim().toLocaleLowerCase('cs');
@@ -3462,12 +3464,12 @@ const photoFp = p => { let a = 5381, b = 52711; for(let i=0;i<p.length;i++){ con
 /* Rozdělení dat na záznamy a zpět */
 const LISTS = {y:'types', e:'exercises', a:'activities', c:'costs', t:'trash'};
 function toRecs(N){
-  const {photo, ...player} = N.player, o = {settings:Object.fromEntries(SYSET.map(k => [k,N.settings[k]])), player, photo:{p:photo}};
+  const {photo, ...player} = N.player, o = {settings:{...Object.fromEntries(SYSET.map(k => [k,N.settings[k]])), lastBackup:N.lastBackup}, player, photo:{p:photo}};
   for(const p in LISTS) for(const x of N[LISTS[p]]) o[p+'-'+x.id] = x;
   return o;
 }
 function fromRecs(rec, old){
-  const N = {...old, settings:{...old.settings, ...rec.settings}, player:{...(rec.player||old.player), photo:rec.photo ? rec.photo.p : old.player.photo}};
+  const N = {...old, lastBackup:rec.settings?.lastBackup ?? old.lastBackup, settings:{...old.settings, ...rec.settings}, player:{...(rec.player||old.player), photo:rec.photo ? rec.photo.p : old.player.photo}};
   for(const p in LISTS){ const l = LISTS[p], was = old[l].map(x => p+'-'+x.id), ks = [...new Set([...was, ...Object.keys(rec).filter(k => k[1]==='-' && k[0]===p)])]; N[l] = ks.filter(k => rec[k]).map(k => rec[k]); }
   // Aktivita, jejíž druh někdo mezitím smazal, se neztratí
   for(const a of N.activities) if(!N.types.some(t => t.id===a.type)) N.types.push(old.types.find(t => t.id===a.type) || {id:a.type, name:T('Obnovený druh'), color:COLORS[4], role:a.matches?.length?'turnaj':'normal'});
@@ -3510,6 +3512,7 @@ function syApply(docs, cur, mode=''){
       else if(m===undefined){ if(B===undefined || !same(t,B)) my[n] = t; }
       else my[n] = mode==='take' ? t : merge3(B, m, t, !mode && recTime(m)>(t.updated||p.m||''));
     }
+    if(n==='settings' && t && my[n]) my[n] = {...my[n], lastBackup:[m?.lastBackup||'', t.lastBackup||''].sort().pop()}; // platí nejnovější záloha z kteréhokoli zařízení
     if(t===undefined) delete SY.base[n]; else SY.base[n] = baseOf(n,t);
     SY.ver[n] = u;
   }
