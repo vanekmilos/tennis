@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Vanessa tenis | verze 1.69.1 | 29.12.2026 | © 2026 Miloš Vaněk
+  Vanessa tenis | verze 1.69.2 | 29.12.2026 | © 2026 Miloš Vaněk
   Číslo verze se mění jen v konstantě APP níže (a v tomto komentáři).
 -->
 <html lang="cs">
@@ -313,8 +313,9 @@ details .txt{padding-bottom:14px;display:grid;gap:8px;font-size:15px}
 <script>
 'use strict';
 /* ===== Verze: jediné místo, kde se mění ===== */
-const APP = {name:'Vanessa tenis', ver:'1.69.1', date:'29.12.2026', copy:'©\u00a02026\u00a0Miloš\u00a0Vaněk'};
-const HISTORY = [['1.69.1','29.12.2026',"Synchronizace: změny z jiného zařízení se ukážou i v otevřeném detailu turnaje nebo tréninku. Čekají jen na dokončení rozepsaného formuláře. Kontrolují se každých 20 sekund."],
+const APP = {name:'Vanessa tenis', ver:'1.69.2', date:'29.12.2026', copy:'©\u00a02026\u00a0Miloš\u00a0Vaněk'};
+const HISTORY = [['1.69.2','29.12.2026',"Synchronizace: čas poslední synchronizace se ukazuje podle zařízení, ne podle časové zóny aplikace."],
+  ['1.69.1','29.12.2026',"Synchronizace: změny z jiného zařízení se ukážou i v otevřeném detailu turnaje nebo tréninku. Čekají jen na dokončení rozepsaného formuláře. Kontrolují se každých 20 sekund."],
   ['1.69','29.12.2026',"Synchronizace mezi zařízeními: v Nastavení připojíš telefon nebo počítač kódem či QR kódem a všichni uvidí stejná data. Data se před odesláním šifrují."],
   ['1.68','29.12.2026',"Čas u tebe najdeš i v detailu tréninku a v plánu dne, když má telefon jiný čas než aplikace."],
   ['1.67','29.12.2026',"Úvodní obrazovka: když má telefon jiný čas než aplikace, karta dnešního tréninku ukáže i čas u tebe."],
@@ -1721,6 +1722,7 @@ const HELP_EN = [
   ['Help',['The ? Help link at the bottom of each tab opens the topic for that tab. All topics are also in Settings. You can search by a word in the title or the text.','The ? button at the top of a tab opens the topic for that tab. In a window it takes you to the help for that window, and what you have entered stays.','Terms with a dotted underline, such as WTN, have a short explanation. On a computer it appears on hover, on a phone with a tap. Tap elsewhere to close it.']]
 ];
 const HISTORY_EN = {
+  '1.69.2':"Sync: the last sync time follows the device, not the time zone set in the app.",
   '1.69.1':"Sync: changes from another device also appear in an open tournament or practice. They wait only while a form is being filled in. The app checks for them every 20 seconds.",
   '1.69':"Sync between devices: in Settings, connect a phone or computer with a code or QR code, and everyone sees the same data. Data is encrypted before it is sent.",
   '1.68':"The time where you are is also shown in the practice details and the day plan when your phone’s time differs from the app’s.",
@@ -3476,7 +3478,7 @@ let SY = null, SYK = null, syBusy = false, syT = 0, syFail = 0, syNext = 0, sySt
 const syOn = () => !VLOZENA && !!window.crypto?.subtle && location.protocol!=='about:';
 function syLoad(){ try { const o = JSON.parse(localStorage.getItem(SYKEY)); SY = o && pidOk(o.pid) && codeOk(o.code) ? o : null; } catch(e){ SY = null; } if(!SY) SYK = null; return SY; }
 function sySave(){ localStorage.setItem(SYKEY, JSON.stringify(SY)); }
-const syHM = t => { const z = zoned(new Date(t)); return `${z.date===today()?'':cz(z.date)+' '}${fT(z.time)}`; };
+const syHM = t => { const z = zoned(new Date(t), deviceTz()); return `${z.date===zoned(new Date(), deviceTz()).date?'':cz(z.date)+' '}${fT(z.time)}`; }; // čas podle zařízení, ne podle zóny aplikace
 function syText(){
   if(!SY) return ''; const at = SY.last ? ` ${T('Naposledy')} ${syHM(SY.last)}.` : '';
   return {run:T('Synchronizuji…'), ok:`${T('Synchronizováno')} ${SY.last?syHM(SY.last):''}`, wait:T('Čeká na zavření rozepsaného formuláře.'), net:T('Bez připojení, změny se odešlou později.')+at, den:T('Úložiště kód nepřijalo. Zkontroluj kód, Project ID a pravidla ve Firebase.')+at,
